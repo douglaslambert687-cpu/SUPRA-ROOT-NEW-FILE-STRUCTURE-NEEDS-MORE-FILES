@@ -1,0 +1,166 @@
+# Ascend Supra — Filesystem Anchor (CANON)
+
+## Status
+**CANONICAL — REQUIRED FOR ALL COPILOT AND HUMAN WORK**
+
+---
+
+## Purpose
+
+This document defines the **single authoritative filesystem anchor** for the Ascend Parent UI.
+
+It exists to prevent:
+- Path guessing
+- Duplicate or phantom architecture
+- Copilot hallucination
+- Editing inactive or legacy folders
+- Time loss due to wrong root assumptions
+
+No development may proceed without first confirming this anchor.
+
+---
+
+## Authoritative Parent App Root
+
+The **only valid Ascend Parent App root** is:
+
+# Ascend Supra — Filesystem Anchor (CANON)
+
+## Status
+**CANONICAL — REQUIRED FOR ALL COPILOT AND HUMAN WORK**
+
+---
+
+## Purpose
+
+This document defines the **single authoritative filesystem anchor** for the Ascend Parent UI.
+
+It exists to prevent:
+- Path guessing
+- Duplicate or phantom architecture
+- Copilot hallucination
+- Editing inactive or legacy folders
+- Time loss due to wrong root assumptions
+
+No development may proceed without first confirming this anchor.
+
+---
+
+## Authoritative Parent App Root
+
+The **only valid Ascend Parent App root** is:
+
+# Ascend Supra — Filesystem Anchor (CANON)
+
+## Status
+**CANONICAL — REQUIRED FOR ALL COPILOT AND HUMAN WORK**
+
+---
+
+## Purpose
+
+This document defines the **single authoritative filesystem anchor** for the Ascend Parent UI.
+
+It exists to prevent:
+- Path guessing
+- Duplicate or phantom architecture
+- Copilot hallucination
+- Editing inactive or legacy folders
+- Time loss due to wrong root assumptions
+
+No development may proceed without first confirming this anchor.
+
+---
+
+## Authoritative Parent App Root
+
+The **only valid Ascend Parent App root** is:
+
+# Ascend Supra — Filesystem Anchor (CANON)
+
+## Status
+**CANONICAL — REQUIRED FOR ALL COPILOT AND HUMAN WORK**
+
+---
+
+## Purpose
+
+This document defines the **single authoritative filesystem anchor** for the Ascend Parent UI.
+
+It exists to prevent:
+- Path guessing
+- Duplicate or phantom architecture
+- Copilot hallucination
+- Editing inactive or legacy folders
+- Time loss due to wrong root assumptions
+
+No development may proceed without first confirming this anchor.
+
+---
+
+## Authoritative Parent App Root
+
+The **only valid Ascend Parent App root** is:
+
+
+This folder is authoritative because it is the **only directory under `apps/` that contains all of the following**:
+
+
+Any folder not meeting **all three** criteria is **not** the Parent App, regardless of name.
+
+---
+
+## Source Root (All Parent UI Work)
+
+All Ascend Parent UI development occurs **relative to**:
+
+
+Copilot must treat this directory as the **root (`/`) for all path resolution**.
+
+---
+
+## Verified Structure (Current State)
+
+As of verification, the Parent App `src/` directory contains:
+
+
+Copilot must treat this directory as the **root (`/`) for all path resolution**.
+
+---
+
+## Verified Structure (Current State)
+
+As of verification, the Parent App `src/` directory contains:
+
+
+The following directories **do not yet exist** and must be **explicitly restored** before use:
+
+
+Any reference to these paths before restoration is **invalid**.
+
+---
+
+## Mandatory Discovery Rule
+
+Copilot and humans **must locate the Parent App by structure, not by name**.
+
+The only valid discovery method is:
+
+```bash
+cd ~/Supra\ Root/apps
+for d in *; do
+  if [ -d "$d/src" ] && [ -f "$d/package.json" ] && [ -f "$d/vite.config.ts" ]; then
+    echo "PARENT APP FOUND: $d"
+  fi
+done
+cd ~/Supra\ Root/apps/Ascend\ Parent
+pwd > /tmp/ASCEND_PARENT_APP_ROOT.txt
+cd "$(cat /tmp/ASCEND_PARENT_APP_ROOT.txt)"
+
+---
+
+## ✅ STEP 3 — (Optional but recommended) Verify
+
+```bash
+ls docs/canon
+FILESYSTEM_ANCHOR.md
